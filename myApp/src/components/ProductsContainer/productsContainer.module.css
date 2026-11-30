@@ -1,0 +1,29 @@
+/* Section heading for the products area (CSS Module) */
+.heading {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding: 0 24px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #1c1917;
+}
+/* Short teal accent line under the heading */
+.heading::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-top: 10px;
+  background-color: #0f766e;
+  border-radius: 999px;
+}
+@media (max-width: 480px) {
+  .heading {
+    margin-top: 32px;
+    font-size: 22px;
+  }
+}

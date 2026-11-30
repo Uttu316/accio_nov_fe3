@@ -75,8 +75,30 @@
   outline-offset: 2px;
   border-radius: 4px;
 }
-@media (max-width: 480px) {
+
+.app_navbar a.active::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 600px) {
+  /* Logo on top, nav links in a scrollable row below */
   .app_header {
-    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 12px 16px 4px;
+  }
+  .app_navbar {
+    width: 100%;
+    gap: 0;
+    margin-left: -12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .app_navbar::-webkit-scrollbar {
+    display: none;
+  }
+  .app_navbar a {
+    flex-shrink: 0;
+    font-size: 14px;
   }
 }

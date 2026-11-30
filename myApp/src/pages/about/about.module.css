@@ -1,0 +1,226 @@
+/* About page (CSS Module) */
+
+/* ---------- Intro ---------- */
+.intro {
+  padding: 72px 0 0;
+  text-align: center;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 60%);
+}
+.introTitle {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.introText {
+  max-width: 620px;
+  margin: 20px auto 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #78716c;
+}
+.introImage {
+  display: block;
+  width: 100%;
+  height: 420px;
+  margin-top: 48px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  padding: 48px 0;
+}
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat {
+  padding: 8px 16px;
+  text-align: center;
+}
+.stat + .stat {
+  border-left: 1px solid #e7e5e4;
+}
+.statValue {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f766e;
+}
+.statLabel {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #78716c;
+}
+
+/* ---------- Story ---------- */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 56px;
+}
+.storyImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.storyText {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #57534e;
+}
+
+/* ---------- Values ---------- */
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.value {
+  padding: 28px 24px;
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 16px;
+  transition: border-color 0.2s ease;
+}
+.value:hover {
+  border-color: #0f766e;
+}
+.valueIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  font-size: 20px;
+  color: #0f766e;
+  background-color: #f0fdfa;
+  border-radius: 12px;
+}
+.valueTitle {
+  font-size: 17px;
+  font-weight: 600;
+}
+.valueText {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #78716c;
+}
+
+/* ---------- Team ---------- */
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.member {
+  padding: 28px 20px;
+  text-align: center;
+  border: 1px solid #e7e5e4;
+  border-radius: 16px;
+}
+.member img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 16px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #f0fdfa;
+}
+.memberName {
+  font-size: 16px;
+  font-weight: 600;
+}
+.memberRole {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #78716c;
+}
+
+/* ---------- CTA ---------- */
+.ctaSection {
+  padding: 0 0 72px;
+}
+.cta {
+  padding: 56px 24px;
+  text-align: center;
+  background-color: #fafaf9;
+  border: 1px solid #e7e5e4;
+  border-radius: 24px;
+}
+.ctaTitle {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ctaText {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #78716c;
+}
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .valuesGrid,
+  .teamGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .intro {
+    padding-top: 48px;
+  }
+  .introTitle {
+    font-size: 32px;
+  }
+  .introImage {
+    height: 260px;
+    margin-top: 32px;
+  }
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 24px;
+  }
+  .stat:nth-child(3) {
+    border-left: none;
+  }
+  .statValue {
+    font-size: 28px;
+  }
+  .story {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .ctaSection {
+    padding-bottom: 48px;
+  }
+  .ctaTitle {
+    font-size: 26px;
+  }
+}
+@media (max-width: 480px) {
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
+  .teamGrid {
+    gap: 12px;
+  }
+}

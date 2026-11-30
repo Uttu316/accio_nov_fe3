@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo } from "react";
 import ProductLoader from "./productLoader";
 import ProductFilters from "./productFilter";
 import ProductsList from "./productsList";
+import StatusMessage from "./statusMessage";
+import styles from "./productsContainer.module.css";
 
 const ProductsContainer = () => {
   const [products, setProducts] = useState(null);
+  const [filter, setFilter] = useState("all");
 
   const [status, setStatus] = useState("loading");
 
@@ -38,17 +41,30 @@ const ProductsContainer = () => {
 
   return (
     <div>
-      <h2>Latest Products</h2>
+      <h2 className={styles.heading}>Latest Products</h2>
       {isLoading && <ProductLoader />}
-      {isError && <p>Something went wrong</p>}
-      {noProducts && <p>Products not available</p>}
+      {isError && (
+        <StatusMessage
+          variant="error"
+          title="Something went wrong"
+          message="We couldn't load the products. Please check your connection and refresh the page."
+        />
+      )}
+      {noProducts && (
+        <StatusMessage
+          variant="empty"
+          title="Products not available"
+          message="There are no products to show right now. Please check back later."
+        />
+      )}
       {hasProducts && (
         <div>
-          <ProductFilters />
-          <ProductsList products={products} />
+          <ProductFilters filter={filter} setFilter={setFilter} />
+          <ProductsList filter={filter} products={products} />
         </div>
       )}
     </div>
   );
 };
+
 export default ProductsContainer;

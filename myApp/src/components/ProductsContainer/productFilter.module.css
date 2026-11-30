@@ -1,0 +1,58 @@
+/* Minimalist category filter (CSS Module) */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding: 0 24px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Single filter pill */
+.item {
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #78716c;
+  background-color: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.item:hover {
+  color: #1c1917;
+  border-color: #d6d3d1;
+}
+.item:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* Selected filter */
+.active,
+.active:hover {
+  color: #ffffff;
+  background-color: #1c1917;
+  border-color: #1c1917;
+}
+
+/* Small screens: scroll pills sideways instead of wrapping */
+@media (max-width: 480px) {
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .item {
+    flex-shrink: 0;
+  }
+}
