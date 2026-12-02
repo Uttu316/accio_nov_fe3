@@ -80,6 +80,59 @@
   transform: scaleX(1);
 }
 
+/* Cart link with count badge */
+.cartLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cartIcon {
+  font-size: 17px;
+}
+.cartBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  background-color: var(--accent);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px var(--bg);
+  animation: badgePop 0.25s ease;
+}
+/* Empty cart: quieter grey badge */
+.cartBadgeEmpty {
+  color: var(--muted);
+  background-color: var(--border);
+  animation: none;
+}
+.app_navbar a:hover .cartBadgeEmpty {
+  color: var(--accent);
+  background-color: #ccfbf1;
+}
+@keyframes badgePop {
+  0% {
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cartBadge {
+    animation: none;
+  }
+}
+
 @media (max-width: 600px) {
   /* Logo on top, nav links in a scrollable row below */
   .app_header {

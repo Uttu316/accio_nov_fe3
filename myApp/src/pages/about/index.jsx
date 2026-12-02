@@ -1,15 +1,8 @@
 import { Link } from "react-router";
-import {
-  FiArrowRight,
-  FiAward,
-  FiTag,
-  FiHeart,
-  FiGlobe,
-} from "react-icons/fi";
-import Header from "../../components/header";
-import Footer from "../../components/footer";
+import { FiArrowRight, FiAward, FiTag, FiHeart, FiGlobe } from "react-icons/fi";
 import ui from "../shared.module.css";
 import styles from "./about.module.css";
+import PageWrapper from "../../components/pageWrapper";
 
 const STATS = [
   { value: "2019", label: "Founded" },
@@ -66,9 +59,7 @@ const TEAM = [
 
 const AboutPage = () => {
   return (
-    <div className={ui.page}>
-      <Header title="ShopEase" />
-
+    <PageWrapper title="ShopEase" className={ui.page}>
       <main className={ui.main}>
         {/* Intro */}
         <section className={styles.intro}>
@@ -199,9 +190,7 @@ const AboutPage = () => {
           </div>
         </section>
       </main>
-
-      <Footer />
-    </div>
+    </PageWrapper>
   );
 };
 

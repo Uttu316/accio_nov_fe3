@@ -32,18 +32,19 @@ const ProductFilters = ({ filter, setFilter }) => {
     >
       {FILTERS.map(({ label, value }) => (
         <FilterItem
-          label={label}
           value={value}
           selected={filter}
           key={value}
           onFilter={setFilter}
-        />
+        >
+          {label}
+        </FilterItem>
       ))}
     </div>
   );
 };
 
-const FilterItem = ({ label, value, onFilter, selected }) => {
+const FilterItem = ({ value, onFilter, selected, children }) => {
   const isActive = selected === value;
   return (
     <button
@@ -52,7 +53,7 @@ const FilterItem = ({ label, value, onFilter, selected }) => {
       onClick={() => onFilter(value)}
       aria-pressed={isActive}
     >
-      {label}
+      {children}
     </button>
   );
 };

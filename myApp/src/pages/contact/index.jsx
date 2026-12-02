@@ -10,6 +10,7 @@ import Header from "../../components/header";
 import Footer from "../../components/footer";
 import ui from "../shared.module.css";
 import styles from "./contact.module.css";
+import PageWrapper from "../../components/pageWrapper";
 
 const CONTACT_INFO = [
   {
@@ -59,9 +60,7 @@ const FAQS = [
 
 const ContactPage = () => {
   return (
-    <div className={ui.page}>
-      <Header title="ShopEase" />
-
+    <PageWrapper title="ShopEase" className={ui.page}>
       <main className={ui.main}>
         {/* Intro */}
         <section className={styles.intro}>
@@ -149,7 +148,8 @@ const ContactPage = () => {
                 </div>
                 <div className={styles.field}>
                   <label htmlFor="contact-order" className={ui.label}>
-                    Order number <span className={styles.optional}>(optional)</span>
+                    Order number{" "}
+                    <span className={styles.optional}>(optional)</span>
                   </label>
                   <input
                     id="contact-order"
@@ -203,9 +203,7 @@ const ContactPage = () => {
           </div>
         </section>
       </main>
-
-      <Footer />
-    </div>
+    </PageWrapper>
   );
 };
 

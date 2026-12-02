@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
 import { FiShoppingCart, FiCheck } from "react-icons/fi";
 import styles from "./productItem.module.css";
 import { Link } from "react-router";
+import { CartContext } from "../../contexts/CartContext";
 
 const formatPrice = (value) =>
   new Intl.NumberFormat("en-US", {
@@ -42,6 +43,19 @@ const ProductItem = ({ product }) => {
     ? price / (1 - discountPercentage / 100)
     : price;
 
+  const { addToCart, removeFromCart, findInCart } = useContext(CartContext);
+
+  const onAddCart = (e) => {
+    e.preventDefault();
+    addToCart(product);
+  };
+
+  const onRemoveCart = (e) => {
+    e.preventDefault();
+    removeFromCart(id);
+  };
+
+  const isInCart = findInCart(id);
   return (
     <Link className={styles.link} to={`/product/${id}`}>
       <article className={styles.card}>
@@ -79,16 +93,32 @@ const ProductItem = ({ product }) => {
           <div className={styles.footer}>
             <div className={styles.prices}>
               <span className={styles.price}>{formatPrice(price)}</span>
-              {hasDiscount && (
+              {/* {hasDiscount && (
                 <span className={styles.originalPrice}>
                   {formatPrice(originalPrice)}
                 </span>
-              )}
+              )} */}
             </div>
-            <button type="button" className={`${styles.cartButton} `}>
-              <FiShoppingCart />
-              Add to Cart
-            </button>
+            {isInCart && (
+              <button
+                onClick={onRemoveCart}
+                type="button"
+                className={`${styles.cartButton}  ${styles.added}`}
+              >
+                <FiShoppingCart />
+                Remove Cart
+              </button>
+            )}
+            {!isInCart && (
+              <button
+                onClick={onAddCart}
+                type="button"
+                className={`${styles.cartButton}`}
+              >
+                <FiShoppingCart />
+                Add to Cart
+              </button>
+            )}
           </div>
         </div>
       </article>

@@ -1,14 +1,11 @@
-import Footer from "../../components/footer";
-import Header from "../../components/header";
+import PageWrapper from "../../components/pageWrapper";
 import ProductsContainer from "../../components/ProductsContainer";
 
 const ProductsPage = () => {
   return (
-    <div>
-      <Header />
+    <PageWrapper>
       <ProductsContainer />
-      <Footer />
-    </div>
+    </PageWrapper>
   );
 };
 

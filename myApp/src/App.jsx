@@ -6,20 +6,23 @@ import AboutPage from "./pages/about";
 import ContactPage from "./pages/contact";
 import NotFoundPage from "./pages/notFound";
 import ProductPage from "./pages/product";
+import CartProvider from "./contexts/CartContext";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/practice" element={<PracticePage />} />
-        <Route path="/products" element={<ProductsPage />} />
-        <Route path="/product/:productId" element={<ProductPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </BrowserRouter>
+    <CartProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/practice" element={<PracticePage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/product/:productId" element={<ProductPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </BrowserRouter>
+    </CartProvider>
   );
 }
 

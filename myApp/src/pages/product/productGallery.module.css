@@ -1,0 +1,122 @@
+/* Product image gallery (CSS Module) */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 96px;
+}
+.preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #f5f5f4;
+  border: 1px solid #e7e5e4;
+  border-radius: 24px;
+}
+.previewImage {
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+  object-fit: contain;
+  animation: fadeIn 0.25s ease;
+}
+.badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f766e;
+  background-color: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  border-radius: 999px;
+}
+.counter {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: rgba(28, 25, 23, 0.7);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thumbnails */
+.thumbs {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.thumb {
+  display: block;
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  padding: 8px;
+  background-color: #f5f5f4;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition:
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thumb:hover {
+  opacity: 1;
+}
+.thumb:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+.thumbActive {
+  opacity: 1;
+  border-color: #0f766e;
+  background-color: #ffffff;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .gallery {
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .previewImage {
+    padding: 24px;
+  }
+  .thumb {
+    width: 68px;
+    height: 68px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .previewImage {
+    animation: none;
+  }
+}

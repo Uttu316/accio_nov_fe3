@@ -5,12 +5,11 @@ import Footer from "../../components/footer";
 import notFoundImage from "../../assets/notfound.svg";
 import ui from "../shared.module.css";
 import styles from "./notFound.module.css";
+import PageWrapper from "../../components/pageWrapper";
 
 const NotFoundPage = () => {
   return (
-    <div className={ui.page}>
-      <Header title="ShopEase" />
-
+    <PageWrapper title="ShopEase" className={ui.page}>
       <main className={ui.main}>
         <section className={styles.section}>
           <div className={`${ui.container} ${styles.grid}`}>
@@ -41,9 +40,7 @@ const NotFoundPage = () => {
           </div>
         </section>
       </main>
-
-      <Footer />
-    </div>
+    </PageWrapper>
   );
 };
 

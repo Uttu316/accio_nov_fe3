@@ -8,10 +8,10 @@ import {
   FiShoppingCart,
   FiStar,
 } from "react-icons/fi";
-import Header from "../../components/header";
-import Footer from "../../components/footer";
+
 import ui from "../shared.module.css";
 import styles from "./home.module.css";
+import PageWrapper from "../../components/pageWrapper";
 
 const HERO_IMAGE =
   "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000&q=80&auto=format&fit=crop";
@@ -45,7 +45,8 @@ const CATEGORIES = [
   {
     name: "Groceries",
     count: "300+ items",
-    image: "https://cdn.dummyjson.com/product-images/groceries/kiwi/thumbnail.webp",
+    image:
+      "https://cdn.dummyjson.com/product-images/groceries/kiwi/thumbnail.webp",
   },
 ];
 
@@ -118,9 +119,7 @@ const TESTIMONIALS = [
 
 const HomePage = () => {
   return (
-    <div className={ui.page}>
-      <Header title="ShopEase" />
-
+    <PageWrapper title="ShopEase" className={ui.page}>
       <main className={ui.main}>
         {/* Hero */}
         <section className={styles.hero}>
@@ -138,7 +137,10 @@ const HomePage = () => {
                 <Link to="/products" className={`${ui.btn} ${ui.btnPrimary}`}>
                   Shop now <FiArrowRight />
                 </Link>
-                <a href="#categories" className={`${ui.btn} ${ui.btnSecondary}`}>
+                <a
+                  href="#categories"
+                  className={`${ui.btn} ${ui.btnSecondary}`}
+                >
                   Browse categories
                 </a>
               </div>
@@ -365,9 +367,7 @@ const HomePage = () => {
           </div>
         </section>
       </main>
-
-      <Footer />
-    </div>
+    </PageWrapper>
   );
 };
 
