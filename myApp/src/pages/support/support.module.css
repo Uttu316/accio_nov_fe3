@@ -1,0 +1,172 @@
+/* Support page: heading + clay FAQ (CSS Module) */
+.page {
+  padding: 56px 0 80px;
+  background: linear-gradient(180deg, #e3f5f1 0%, #f4fbf9 45%, #ffffff 100%);
+}
+
+/* ---------- Heading ---------- */
+.intro {
+  margin-bottom: 40px;
+  text-align: center;
+}
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #148f81;
+  background-color: #f7fcfb;
+  border-radius: 999px;
+  box-shadow:
+    5px 5px 10px rgba(20, 110, 100, 0.12),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.95),
+    inset -2px -2px 4px rgba(20, 110, 100, 0.08);
+}
+.title {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #1f3b38;
+  /* Soft raised clay text */
+  text-shadow:
+    2px 2px 0 #ffffff,
+    4px 4px 10px rgba(20, 110, 100, 0.18);
+}
+.subtitle {
+  max-width: 480px;
+  margin: 12px auto 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #6b8a86;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  max-width: 760px;
+  margin: 72px auto 0;
+}
+.faqHead {
+  margin-bottom: 28px;
+  text-align: center;
+}
+.faqIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+  font-size: 26px;
+  color: #ffffff;
+  background: linear-gradient(145deg, #4fd1c1, #148f81);
+  border-radius: 20px;
+  box-shadow:
+    8px 8px 16px rgba(20, 143, 129, 0.3),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.45),
+    inset -3px -3px 6px rgba(0, 0, 0, 0.12);
+}
+.faqTitle {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1f3b38;
+}
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.faqItem {
+  background-color: #f4fbf9;
+  border-radius: 24px;
+  box-shadow:
+    10px 10px 22px rgba(20, 110, 100, 0.12),
+    -6px -6px 16px rgba(255, 255, 255, 0.9),
+    inset 4px 4px 8px rgba(255, 255, 255, 0.9),
+    inset -4px -4px 8px rgba(20, 110, 100, 0.06);
+  transition: box-shadow 0.2s ease;
+}
+/* Open item looks pressed in */
+.faqItem[open] {
+  background-color: #eaf7f4;
+  box-shadow:
+    6px 6px 14px rgba(20, 110, 100, 0.1),
+    inset 6px 6px 12px rgba(20, 110, 100, 0.1),
+    inset -6px -6px 12px rgba(255, 255, 255, 0.85);
+}
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f3b38;
+  list-style: none;
+  cursor: pointer;
+}
+.faqQuestion::-webkit-details-marker {
+  display: none;
+}
+.faqQuestion:focus-visible {
+  outline: 3px solid rgba(43, 179, 163, 0.45);
+  outline-offset: 2px;
+  border-radius: 24px;
+}
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  color: #148f81;
+  background-color: #f7fcfb;
+  border-radius: 12px;
+  box-shadow:
+    4px 4px 8px rgba(20, 110, 100, 0.12),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.95);
+  transition: transform 0.25s ease;
+}
+.faqItem[open] .chevron {
+  transform: rotate(180deg);
+}
+.faqAnswer {
+  padding: 0 22px 20px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4d6b67;
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 36px 0 56px;
+  }
+  .title {
+    font-size: 32px;
+  }
+  .faq {
+    margin-top: 56px;
+  }
+  .faqTitle {
+    font-size: 24px;
+  }
+  .faqQuestion {
+    padding: 16px 18px;
+    font-size: 15px;
+  }
+  .faqAnswer {
+    padding: 0 18px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .faqItem {
+    transition: none;
+  }
+}
