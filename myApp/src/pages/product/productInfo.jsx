@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router";
 import {
   FiShoppingCart,
@@ -13,6 +13,7 @@ import {
 } from "react-icons/fi";
 import RatingStars from "./ratingStars";
 import styles from "./productInfo.module.css";
+import { CartContext } from "../../contexts/CartContext";
 
 const formatPrice = (value) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
@@ -35,6 +36,7 @@ const STOCK_VARIANT = {
 
 const ProductInfo = ({ product }) => {
   const {
+    id,
     title,
     description,
     category,
@@ -60,13 +62,16 @@ const ProductInfo = ({ product }) => {
   const isOutOfStock = stock <= 0 || availabilityStatus === "Out of Stock";
   const [quantity, setQuantity] = useState(minQty);
 
+  const { addToCart, removeFromCart, findInCart } = useContext(CartContext);
+
   const hasDiscount = discountPercentage > 0;
   const originalPrice = hasDiscount
     ? price / (1 - discountPercentage / 100)
     : price;
   const savings = originalPrice - price;
 
-  const status = availabilityStatus || (isOutOfStock ? "Out of Stock" : "In Stock");
+  const status =
+    availabilityStatus || (isOutOfStock ? "Out of Stock" : "In Stock");
   const stockClass = styles[STOCK_VARIANT[status] || "inStock"];
 
   const decrease = () => setQuantity((q) => Math.max(minQty, q - 1));
@@ -93,9 +98,16 @@ const ProductInfo = ({ product }) => {
     { label: "Minimum order", value: `${minQty} units` },
     { label: "Barcode", value: meta.barcode },
     { label: "Listed on", value: meta.createdAt && formatDate(meta.createdAt) },
-    { label: "Last updated", value: meta.updatedAt && formatDate(meta.updatedAt) },
-  ].filter((item) => item.value !== undefined && item.value !== null && item.value !== "");
+    {
+      label: "Last updated",
+      value: meta.updatedAt && formatDate(meta.updatedAt),
+    },
+  ].filter(
+    (item) =>
+      item.value !== undefined && item.value !== null && item.value !== "",
+  );
 
+  const isInCart = findInCart(id);
   return (
     <div className={styles.info}>
       {/* Category + brand */}
@@ -180,13 +192,26 @@ const ProductInfo = ({ product }) => {
         </div>
 
         <div className={styles.actions}>
-          <button
-            type="button"
-            className={`${styles.button} ${styles.cart}`}
-            disabled={isOutOfStock}
-          >
-            <FiShoppingCart /> Add to Cart
-          </button>
+          {!isInCart && (
+            <button
+              type="button"
+              onClick={() => addToCart(product, quantity)}
+              className={`${styles.button} ${styles.cart}`}
+              disabled={isOutOfStock}
+            >
+              <FiShoppingCart /> Add to Cart
+            </button>
+          )}
+          {isInCart && (
+            <button
+              type="button"
+              onClick={() => removeFromCart(id)}
+              className={`${styles.button} ${styles.cart}`}
+              disabled={isOutOfStock}
+            >
+              <FiShoppingCart /> Remove from Cart
+            </button>
+          )}
           <button
             type="button"
             className={`${styles.button} ${styles.buy}`}
@@ -241,7 +266,11 @@ const ProductInfo = ({ product }) => {
         </dl>
         {meta.qrCode && (
           <div className={styles.qr}>
-            <img src={meta.qrCode} alt={`QR code for ${title}`} loading="lazy" />
+            <img
+              src={meta.qrCode}
+              alt={`QR code for ${title}`}
+              loading="lazy"
+            />
             <p>Scan to view this product on your phone</p>
           </div>
         )}

@@ -7,6 +7,7 @@ import ContactPage from "./pages/contact";
 import NotFoundPage from "./pages/notFound";
 import ProductPage from "./pages/product";
 import CartProvider from "./contexts/CartContext";
+import CartPage from "./pages/cart";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/practice" element={<PracticePage />} />
           <Route path="/products" element={<ProductsPage />} />
+          <Route path="/cart" element={<CartPage />} />
           <Route path="/product/:productId" element={<ProductPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
