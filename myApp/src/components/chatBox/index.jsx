@@ -2,6 +2,7 @@ import { FiHeadphones } from "react-icons/fi";
 import ChatInput from "./chatinput";
 import ChatMessages from "./chatMessages";
 import styles from "./chatBox.module.css";
+import ChatProvider from "../../contexts/ChatContext";
 
 const ChatBox = () => {
   return (
@@ -19,8 +20,10 @@ const ChatBox = () => {
         </div>
         <span className={styles.headerBadge}>24/7</span>
       </div>
-      <ChatMessages />
-      <ChatInput />
+      <ChatProvider>
+        <ChatMessages />
+        <ChatInput />
+      </ChatProvider>
     </div>
   );
 };

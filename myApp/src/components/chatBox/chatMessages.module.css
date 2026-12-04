@@ -96,6 +96,121 @@
     inset -2px -2px 4px rgba(20, 110, 100, 0.08);
 }
 
+/* ---------- Loading: typing indicator ---------- */
+.typing {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  align-self: flex-start;
+  animation: rise 0.3s ease both;
+}
+.typingAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+  color: #ffffff;
+  background: linear-gradient(145deg, #4fd1c1, #148f81);
+  border-radius: 13px;
+  box-shadow:
+    4px 4px 8px rgba(20, 110, 100, 0.18),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.1);
+}
+.typingBubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 18px;
+  background-color: #fbfefd;
+  border-radius: 22px;
+  border-bottom-left-radius: 8px;
+  box-shadow:
+    8px 8px 16px rgba(20, 110, 100, 0.12),
+    inset 4px 4px 8px rgba(255, 255, 255, 0.95),
+    inset -4px -4px 8px rgba(20, 110, 100, 0.06);
+}
+.typingDot {
+  width: 8px;
+  height: 8px;
+  background-color: #2bb3a3;
+  border-radius: 50%;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.typingDot:nth-of-type(3) {
+  animation-delay: 0.15s;
+}
+.typingDot:nth-of-type(4) {
+  animation-delay: 0.3s;
+}
+
+/* ---------- Error ---------- */
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  align-self: center;
+  max-width: 460px;
+  padding: 14px 18px;
+  color: #7f1d1d;
+  background-color: #fff5f5;
+  border-radius: 20px;
+  box-shadow:
+    8px 8px 16px rgba(220, 38, 38, 0.12),
+    inset 4px 4px 8px rgba(255, 255, 255, 0.95),
+    inset -4px -4px 8px rgba(220, 38, 38, 0.06);
+  animation: rise 0.3s ease both;
+}
+.errorIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  color: #ffffff;
+  background: linear-gradient(145deg, #f87171, #dc2626);
+  border-radius: 12px;
+  box-shadow:
+    4px 4px 8px rgba(220, 38, 38, 0.25),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.4),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.12);
+}
+.errorTitle {
+  font-size: 14px;
+  font-weight: 700;
+}
+.errorText {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #9f4040;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;
@@ -129,7 +244,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .empty,
-  .emptyIcon {
+  .emptyIcon,
+  .typing,
+  .error {
     animation: none;
+  }
+  .typingDot {
+    animation: none;
+    opacity: 0.7;
   }
 }
